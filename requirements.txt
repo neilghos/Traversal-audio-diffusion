@@ -1,0 +1,10 @@
+torch
+torchaudio
+transformers
+datasets
+huggingface_hub
+soundfile
+librosa
+scipy
+numpy
+tqdm

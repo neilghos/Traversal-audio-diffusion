@@ -1,0 +1,31 @@
+# Datasets & audio
+data/
+*.wav
+*.flac
+*.mp3
+*.parquet
+
+# Model weights & checkpoints
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments & IDE
+.venv/
+.env
+.vscode/
+.idea/
