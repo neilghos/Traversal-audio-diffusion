@@ -10,17 +10,24 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset
 
 
+ROOT = Path(__file__).resolve().parents[3]
+
+
 class SpeechFeatureDataset(Dataset):
     """Loads cached fp16 .pt features and pairs speaker embeddings from a different clip."""
 
     def __init__(
         self,
-        manifest_path: Path = Path("data/features/expresso/manifest.jsonl"),
+        manifest_path: Path = ROOT / "data/features/expresso/manifest.jsonl",
         crop_frames: int = 160,
         split: str = "train",
         val_mod: int = 10,
     ):
         all_records = [json.loads(l) for l in manifest_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        for r in all_records:
+            p = Path(r["feat_path"])
+            if not p.is_absolute():
+                r["feat_path"] = str(ROOT / p)
 
         if split == "all":
             self.records = all_records

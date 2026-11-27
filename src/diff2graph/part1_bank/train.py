@@ -13,8 +13,9 @@ from diff2graph.part1_bank.data import SpeechFeatureDataset
 from diff2graph.part1_bank.loss import mel_reconstruction_loss
 from diff2graph.part1_bank.model import MicrostructureBank
 
-MANIFEST = Path("data/features/expresso/manifest.jsonl")
-OUT_DIR = Path("checkpoints/part1_bank")
+ROOT = Path(__file__).resolve().parents[3]
+MANIFEST = ROOT / "data/features/expresso/manifest.jsonl"
+OUT_DIR = ROOT / "checkpoints/part1_bank"
 DEVICE = "cuda"
 
 EPOCHS = 30
